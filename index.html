@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кофейня «Орбита»</title>
+<meta name="claude:search" content="Сайт учебной кофейни «Орбита» в космическом стиле: меню кофе, чая и десертов, рассказ о кофейне, адрес и часы работы.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* ЦВЕТА: меняйте здесь */
+:root{color-scheme:dark;
+  --bg:#0d1438;--panel:#172052;--text:#f6ead0;--accent:#ff8b3d;
+  --line:#f6ead02e;--ease-out:cubic-bezier(.23,1,.32,1);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(3rem,14vw,7rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,7vw,2.8rem);margin-bottom:24px}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav{display:flex;gap:20px;align-items:center;min-height:60px}
+nav b{font-family:Unbounded,sans-serif;margin-right:auto}
+nav a{text-decoration:none;padding:10px 0}
+.hero{display:grid;gap:32px;align-items:center;min-height:calc(100svh - 61px);padding-block:32px}
+.hero p{font-size:1.25rem;max-width:22ch;margin:16px 0 28px}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;text-decoration:none;padding:15px 36px;border-radius:40px;transition:transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+#status{margin-top:20px;font-size:.95rem}
+.cup{width:min(100%,440px);justify-self:center}
+.spin{transform-origin:200px 200px;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding-block:72px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);position:relative;background:var(--panel);border-radius:40px;padding:5px;max-width:520px;margin-bottom:24px}
+.tabs i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);background:var(--accent);border-radius:40px;transition:transform .25s var(--ease-out)}
+.tabs button{position:relative;min-height:46px;border:0;background:none;color:var(--text);font:700 1rem Onest,sans-serif;border-radius:40px;cursor:pointer;transition:color .2s}
+.tabs button[aria-selected=true]{color:var(--bg)}
+.list{list-style:none;display:grid;column-gap:56px}
+.list[hidden]{display:none}
+.list li{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.list span{margin-right:auto}
+.list b{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{transition:opacity .2s var(--ease-out),transform .2s var(--ease-out)}
+@starting-style{.list{opacity:0;transform:translateY(8px)}}
+.about{background:var(--accent);color:var(--bg)}
+.about p{font-size:clamp(1.3rem,4vw,2rem);line-height:1.45;max-width:30ch}
+.where{display:grid;gap:32px}
+address{font-style:normal;font-size:1.3rem}
+dl{display:grid;grid-template-columns:auto auto;gap:8px 24px;justify-content:start;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:.85rem}
+@media (min-width:760px){.hero{grid-template-columns:1.1fr 1fr}.list{grid-template-columns:1fr 1fr}.where{grid-template-columns:1fr 1fr}}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}nav a:hover{color:var(--accent)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none}.tabs i,.btn{transition:none}@starting-style{.list{transform:none}}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Основная навигация"><b>Орбита</b><a href="#menu">Меню</a><a href="#address">Адрес</a></nav></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Орбита</h1>
+    <p>Кофе, ради которого стоит сойти с курса.</p>
+    <a class="btn" href="#menu">Смотреть меню</a>
+    <div id="status"></div>
+  </div>
+  <!-- чашка сверху как планета -->
+  <svg class="cup" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="180" fill="none" stroke="#f6ead0" stroke-opacity=".3" stroke-dasharray="3 10"/>
+    <circle cx="200" cy="200" r="142" fill="#172052"/>
+    <rect x="290" y="180" width="72" height="40" rx="20" fill="#f6ead0"/>
+    <circle cx="200" cy="200" r="112" fill="#f6ead0"/>
+    <circle cx="200" cy="200" r="94" fill="#8a3f1d"/>
+    <path d="M200 140c50 0 70 42 52 74s-72 40-92 8 4-62 36-58 40 36 18 48-36-8-24-20" fill="none" stroke="#f3c58d" stroke-width="11" stroke-linecap="round"/>
+    <g class="spin"><circle cx="200" cy="20" r="16" fill="#ff8b3d"/><circle cx="200" cy="380" r="6" fill="#f6ead0"/></g>
+  </svg>
+</div>
+
+<section id="menu" class="wrap">
+  <h2>Меню</h2>
+  <div class="tabs" role="tablist" aria-label="Разделы меню">
+    <i aria-hidden="true"></i>
+    <button role="tab" id="t1" aria-controls="p1">Кофе</button>
+    <button role="tab" id="t2" aria-controls="p2">Чай</button>
+    <button role="tab" id="t3" aria-controls="p3">Десерты</button>
+  </div>
+  <!-- ЦЕНЫ: меняйте числа внутри <b> -->
+  <ul class="list" id="p1" role="tabpanel" aria-labelledby="t1">
+    <li><span>Эспрессо «Старт»</span><b>160 ₽</b></li>
+    <li><span>Американо «Невесомость»</span><b>190 ₽</b></li>
+    <li><span>Капучино «Туманность»</span><b>260 ₽</b></li>
+    <li><span>Латте «Млечный Путь»</span><b>290 ₽</b></li>
+    <li><span>Раф «Сверхновая»</span><b>340 ₽</b></li>
+  </ul>
+  <ul class="list" id="p2" role="tabpanel" aria-labelledby="t2">
+    <li><span>Чёрный «Тёмная материя»</span><b>180 ₽</b></li>
+    <li><span>Зелёный «Комета»</span><b>190 ₽</b></li>
+    <li><span>Облепиховый «Солнечный ветер»</span><b>280 ₽</b></li>
+    <li><span>Матча-латте «Марсианин»</span><b>310 ₽</b></li>
+  </ul>
+  <ul class="list" id="p3" role="tabpanel" aria-labelledby="t3">
+    <li><span>Круассан «Полумесяц»</span><b>210 ₽</b></li>
+    <li><span>Чизкейк «Лунный кратер»</span><b>320 ₽</b></li>
+    <li><span>Брауни «Чёрная дыра»</span><b>270 ₽</b></li>
+    <li><span>Макарон «Спутник»</span><b>130 ₽</b></li>
+  </ul>
+</section>
+
+<section class="about"><div class="wrap">
+  <h2>О кофейне</h2>
+  <p>«Орбита» — небольшая станция для тех, кому нужно дозаправиться между парами, работой и прогулками. Мы варим кофе из свежеобжаренных зёрен, а у окна есть розетки и тихие места.</p>
+</div></section>
+
+<section id="address" class="wrap">
+  <h2>Где мы</h2>
+  <div class="where">
+    <address>г. Звёздный, ул. Лунная, 7<br>5 минут пешком от метро «Космическая»</address>
+    <dl><dt>Пн–Пт</dt><dd>08:00–22:00</dd><dt>Сб–Вс</dt><dd>10:00–23:00</dd></dl>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Это учебный проект. Кофейня, названия, цены и адрес вымышлены.</div></footer>
+
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')],mark=document.querySelector('.tabs i');
+function select(n){
+  tabs.forEach((t,i)=>{
+    t.setAttribute('aria-selected',i===n);t.tabIndex=i===n?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=i!==n;
+  });
+  mark.style.transform=`translateX(${n*100}%)`;
+}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>select(i);
+  t.onkeydown=e=>{
+    const n={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];
+    if(n===undefined)return;
+    e.preventDefault();select(n);tabs[n].focus();
+  };
+});
+select(0);
+
+// ЧАСЫ РАБОТЫ для статуса (по времени на устройстве гостя)
+const now=new Date(),weekend=now.getDay()%6===0,[from,to]=weekend?[10,23]:[8,22],h=now.getHours();
+document.getElementById('status').textContent=h>=from&&h<to?`Сейчас открыто, до ${to}:00`:`Сейчас закрыто. ${h<from?'Откроемся сегодня':'Откроемся завтра'} в ${h<from?from:[0,6].includes((now.getDay()+1)%7)?10:8}:00`;
+</script>
+</body>
+</html>
